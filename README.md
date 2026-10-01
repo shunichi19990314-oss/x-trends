@@ -1,10 +1,10 @@
 # X Trends Dashboard
 
-<a href="https://render.com/deploy?repo=https://github.com/shunichi19990314/x-trends">
+<a href="https://render.com/deploy?repo=https://github.com/shunichi19990314-oss/x-trends">
   <img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render">
 </a>
 
-> 上のボタン（または https://render.com/deploy?repo=https://github.com/shunichi19990314/x-trends ）
+> 上のボタン（または https://render.com/deploy?repo=https://github.com/shunichi19990314-oss/x-trends ）
 > を開くと、Render の Blueprint 作成画面に飛びます。詳細は [§7 デプロイ](#7-デプロイrender)。
 
 X（旧Twitter）のトレンドを**地域別にまとめて表示**するセルフホスト型ダッシュボード。
@@ -243,7 +243,7 @@ GitHub に push して Render で読み込むだけでデプロイできます�
 **一番早い方法**: 次のURLを開くだけ（`render.yaml` が自動で読み込まれます）。
 
 ```
-https://render.com/deploy?repo=https://github.com/shunichi19990314/x-trends
+https://render.com/deploy?repo=https://github.com/shunichi19990314-oss/x-trends
 ```
 
 以下は手動でやる場合の手順です。
