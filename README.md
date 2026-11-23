@@ -21,6 +21,13 @@ X（旧Twitter）のトレンドを**地域別にまとめて表示**するセ�
 技術スタック: **FastAPI + SQLite + 素のES Modules（ビルド不要・依存ゼロのフロント）**
 
 ---
+## 🌐 English
+
+Self-hosted **X (Twitter) Trends Dashboard** - visualize region-by-region trending topics, with history, transition graphs, region comparison, and keyword alerts. Built with **FastAPI + SQLite**.
+
+- Region-by-region trend viewer with historical tracking and transition graphs
+- Side-by-side region comparison
+- Keyword notifications for topics you care about
 
 ## 1. とりあえず動かす（30秒）
 
