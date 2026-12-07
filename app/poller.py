@@ -80,7 +80,11 @@ class Poller:
         """1サイクル実行。結果サマリを返す。"""
         provider = settings.resolved_provider()
         ok, failed = [], []
-        async with httpx.AsyncClient(timeout=25) as client:
+                # trust_env=False: NO_PROXY に '[::1]' のような括弧付き IPv6 が
+        # 含まれると httpx が環境プロキシの解析で InvalidURL を起こし、
+        # リクエスト前（クライアント生成時）にクラッシュするため。
+        # デモモードでもクライアント生成自体が走るので必須。
+        async with httpx.AsyncClient(timeout=25, trust_env=False) as client:
             for woeid in self.watch:
                 try:
                     if provider == "demo":
