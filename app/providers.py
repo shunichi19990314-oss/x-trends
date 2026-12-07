@@ -73,7 +73,7 @@ async def fetch_official(woeid: int, client: httpx.AsyncClient | None = None) ->
     # trend.fields を付けると tweet_count を明示要求できる（未対応環境でも無害）
     params = {"trend.fields": "tweet_count"}
     own_client = client is None
-    client = client or httpx.AsyncClient(timeout=20)
+    client = client or httpx.AsyncClient(timeout=20, trust_env=False)  # NO_PROXY の '[::1]' で httpx が InvalidURL を起こすため (poller.py 参照)
     try:
         resp = await client.get(url, headers=headers, params=params)
     finally:
@@ -124,7 +124,7 @@ async def fetch_twitterapiio(woeid: int, client: httpx.AsyncClient | None = None
     url = f"{settings.twitterapi_base}/twitter/trends"
     headers = {"X-API-Key": settings.twitterapi_key, "User-Agent": USER_AGENT}
     own_client = client is None
-    client = client or httpx.AsyncClient(timeout=20)
+    client = client or httpx.AsyncClient(timeout=20, trust_env=False)  # NO_PROXY の '[::1]' で httpx が InvalidURL を起こすため (poller.py 参照)
     try:
         resp = await client.get(url, headers=headers, params={"woeid": woeid})
     finally:
