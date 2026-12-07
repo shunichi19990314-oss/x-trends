@@ -2,6 +2,10 @@
 """
 スモークテスト: サーバを起動して主要エンドポイントを叩く。
 
+NOTE: trust_env=False を指定しているのは、NO_PROXY に "[::1]" のような
+括弧付き IPv6 が含まれる環境で httpx が InvalidURL を起こすため。
+テストは localhost 専用なので環境プロキシは不要。
+
     python scripts/smoke_test.py
 """
 from __future__ import annotations
@@ -50,7 +54,7 @@ def main() -> int:
                 print("サーバが起動しませんでした:\n", out[-3000:])
                 return 1
             try:
-                r = httpx.get(f"{BASE}/api/health", timeout=2)
+                r = httpx.get(f"{BASE}/api/health", timeout=2, trust_env=False)
                 if r.status_code == 200:
                     ready = True
                     break
@@ -61,7 +65,7 @@ def main() -> int:
         if not ready:
             return 1
 
-        with httpx.Client(base_url=BASE, timeout=30) as c:
+        with httpx.Client(base_url=BASE, timeout=30, trust_env=False) as c:
             r = c.get("/api/health")
             check("GET /api/health", r.status_code == 200, r.text[:80])
 
